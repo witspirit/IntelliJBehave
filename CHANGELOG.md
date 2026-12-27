@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.71.0]
+### Changed
+- Verified compatibility with IntelliJ IDEA 2026.3.
+- Removed the "looking for a maintainer" note from the readme and plugin description.
+
 ## [1.70.3]
 ### Changed
 - No functional changes. The readme and plugin description now mention that the project is looking for a maintainer.
