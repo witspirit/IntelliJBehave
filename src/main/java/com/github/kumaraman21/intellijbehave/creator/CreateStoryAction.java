@@ -22,7 +22,6 @@ import com.intellij.ide.fileTemplates.FileTemplateManager;
 import com.intellij.ide.highlighter.HtmlFileType;
 import com.intellij.openapi.actionSystem.AnActionEvent;
 import com.intellij.openapi.actionSystem.Presentation;
-import com.intellij.openapi.fileEditor.FileEditorManager;
 import com.intellij.openapi.fileTypes.FileType;
 import com.intellij.openapi.fileTypes.FileTypeManager;
 import com.intellij.openapi.fileTypes.FileTypes;
@@ -66,7 +65,7 @@ public class CreateStoryAction extends CreateElementActionBase {
     }
     psiFile = (PsiFile)directory.add(psiFile);
 
-    FileEditorManager.getInstance(project).openFile(psiFile.getVirtualFile(), true);
+    psiFile.navigate(true);
 
     return new PsiElement[]{psiFile};
   }
