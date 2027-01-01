@@ -3,9 +3,10 @@ package com.github.kumaraman21.intellijbehave.kotlin.support.services
 import com.github.kumaraman21.intellijbehave.kotlin.psi.NavigableKotlinPsiAnnotation
 import com.intellij.openapi.project.Project
 import com.intellij.psi.PsiAnnotation
+import com.intellij.psi.PsiClass
+import com.intellij.psi.PsiMethod
 import com.intellij.psi.search.GlobalSearchScope
 import com.intellij.psi.util.QualifiedName
-import org.jetbrains.kotlin.asJava.LightClassUtil
 import org.jetbrains.kotlin.idea.stubindex.KotlinAnnotationsIndex
 import org.jetbrains.kotlin.psi.KtFunction
 
@@ -33,11 +34,24 @@ class KotlinAnnotationsLoader private constructor() {
                     .map { ktAnnotation ->
                         val function = ktAnnotation.parent?.parent as? KtFunction
                         function?.let {
-                            val psiAnnotation = LightClassUtil.getLightClassMethod(function)?.modifierList?.findAnnotation(qualifiedName.toString())
+                            val psiAnnotation = findJavaMethod(function)?.modifierList?.findAnnotation(qualifiedName.toString())
                             psiAnnotation?.let { NavigableKotlinPsiAnnotation(psiAnnotation, ktAnnotation) }
                         }
                     }.filterNotNull().toList()
             } else emptyList()
         }
+
+        /**
+         * Returns the method that Java sees for the Kotlin [function]. The classes of a Kotlin file include the one
+         * generated for its top level functions, and each method of those classes navigates back to its source.
+         */
+        private fun findJavaMethod(function: KtFunction): PsiMethod? =
+            function.containingKtFile.classes.asSequence()
+                .flatMap { it.withNestedClasses() }
+                .flatMap { it.methods.asSequence() }
+                .firstOrNull { it.navigationElement == function }
+
+        private fun PsiClass.withNestedClasses(): Sequence<PsiClass> =
+            sequenceOf(this) + innerClasses.asSequence().flatMap { it.withNestedClasses() }
     }
 }

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.71.1]
+### Changed
+- Replaced deprecated IntelliJ and Kotlin APIs flagged by the Plugin Verifier.
+
 ## [1.71.0]
 ### Changed
 - Verified compatibility with IntelliJ IDEA 2026.3.
