@@ -1,6 +1,8 @@
 # Release notes
 
 ## [Unreleased]
+
+## [1.71.1]
 ### Changed
 - Replaced deprecated IntelliJ and Kotlin APIs flagged by the Plugin Verifier.
 
